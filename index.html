@@ -76,6 +76,15 @@ p.body{font-size:1.25rem;line-height:1.7;color:var(--ink);font-weight:400}
 .flor.tr.sm.historia{right:-22%;top:-95px}
 @media (min-width:700px){.flor.sm{height:210px}.flor.bl.sm,.flor.br.sm{bottom:-80px}.flor.tr.sm,.flor.tl.sm{top:-80px}}
 
+.pase{position:relative;background:#fff;border:1px solid var(--lav-p);outline:1px solid var(--lav-p);outline-offset:-9px;padding:34px 22px 30px;margin:0 auto 24px;box-shadow:0 12px 34px rgba(70,55,110,.08);display:none}
+.pase .pase-name{font-weight:400;font-size:2.1rem;line-height:1.2;margin:6px 0 16px;overflow-wrap:break-word}
+.pase .pase-grid{display:flex;justify-content:center;gap:0;border-top:1px dashed var(--lav);border-bottom:1px dashed var(--lav);padding:16px 0;margin:6px 0 16px}
+.pase .pase-cell{flex:1;display:flex;flex-direction:column;align-items:center}
+.pase .pase-cell+.pase-cell{border-left:1px solid var(--lav-p)}
+.pase .pase-cell b{font-family:var(--serif);font-weight:300;font-size:3rem;line-height:1;color:var(--lav)}
+.pase .pase-cell span{font-family:var(--sans);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.pase .pase-total{font-family:var(--sans);font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
+
 /* ---------- sobre ---------- */
 #envelope-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.2s,visibility 1.2s;overflow:hidden}
 #envelope-screen .flor{opacity:.95}
@@ -102,7 +111,7 @@ p.body{font-size:1.25rem;line-height:1.7;color:var(--ink);font-weight:400}
 .hero .script{margin-top:22px}
 
 .photo{width:100%;display:block;margin:24px 0;cursor:zoom-in;padding:10px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(70,55,110,.08)}
-.photo img{display:block;width:100%;object-fit:cover}
+.photo img{display:block;width:100%;height:auto;max-height:88svh;object-fit:contain;margin:0 auto}
 .pair{display:flex;gap:10px;margin:20px 0}
 .pair .photo{margin:0;padding:6px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
@@ -285,10 +294,7 @@ footer p{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;color:var(
     <a href="https://www.google.com/maps/search/Miguel+Negrete+No.+2107,+Col.+Bella+Vista,+C.P.+72500,+Puebla,+Puebla,+M%C3%A9xico/@19.030542,-98.192532,15z?hl=es" target="_blank" rel="noopener" class="btn block"><i class="fa-solid fa-location-dot"></i> Ubicación exacta</a>
   </div>
 
-  <div class="pair">
-    <div class="photo anim-el fade-in-up" style="flex:1" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/3.jpg" style="height:180px" alt="" onerror="this.parentNode.style.display='none'"></div>
-    <div class="photo anim-el fade-in-up" style="flex:1" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/4.jpg" style="height:180px" alt="" onerror="this.parentNode.style.display='none'"></div>
-  </div>
+  <div class="photo anim-el fade-in-up" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/3.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
 
   <div class="venue anim-el fade-in-up" style="margin-top:36px">
     <i class="fa-solid fa-champagne-glasses ic"></i>
@@ -299,6 +305,8 @@ footer p{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;color:var(
     <div class="map"><iframe src="https://maps.google.com/maps?q=19.005493,-98.276792&z=16&output=embed" allowfullscreen loading="lazy" title="Mapa recepción"></iframe></div>
     <a href="https://www.google.com/maps/place/Hacienda+El+Jaguey/@19.0058894,-98.2786436,16.33z/data=!4m6!3m5!1s0x85cfc788629e0b6d:0xcdfbedb89308a6fd!8m2!3d19.005493!4d-98.276792!16s%2Fg%2F1tvw583d" target="_blank" rel="noopener" class="btn block"><i class="fa-solid fa-location-dot"></i> Ubicación exacta</a>
   </div>
+
+  <div class="photo anim-el fade-in-up" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/4.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
 </section>
 
 <!-- ============ ITINERARIO + HOSPEDAJE ============ -->
@@ -329,11 +337,8 @@ footer p{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;color:var(
   <h2 class="title anim-el fade-in-up">Nuestra historia</h2>
   <span class="sprig anim-el fade-in-up"></span>
   <p class="script anim-el fade-in-up">coleccionando momentos inolvidables…</p>
-  <div class="gallery anim-el fade-in-up">
-    <div class="photo" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/6.jpg" style="height:180px" alt="" onerror="this.parentNode.style.display='none'"></div>
-    <div class="photo" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/7.jpg" style="height:180px" alt="" onerror="this.parentNode.style.display='none'"></div>
-    <div class="photo" style="grid-column:span 2" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/8.jpg" style="height:280px" alt="" onerror="this.parentNode.style.display='none'"></div>
-  </div>
+  <div class="photo anim-el fade-in-up" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/6.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="photo anim-el fade-in-up" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/7.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
 
   <div class="dress anim-el scale-in">
     <p class="eyebrow">Código de vestimenta</p>
@@ -347,6 +352,8 @@ footer p{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;color:var(
     </div>
     <div class="photo" style="margin-top:26px" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/vestimenta.jpg" alt="Código de vestimenta" onerror="this.parentNode.style.display='none'"></div>
   </div>
+
+  <div class="photo anim-el fade-in-up" style="margin-top:40px" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/8.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
 </section>
 
 <!-- ============ REGALOS · PLAYLIST · GALERÍA ============ -->
@@ -359,6 +366,8 @@ footer p{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;color:var(
     <a href="https://mesaderegalos.liverpool.com.mx/" target="_blank" rel="noopener" class="btn block"><i class="fa-solid fa-gift"></i> Liverpool · Evento 60068233</a>
     <div class="btn block" style="cursor:default;border-color:var(--line);color:var(--soft)"><i class="fa-regular fa-envelope"></i> Lluvia de sobres en el evento</div>
   </div>
+
+  <div class="photo anim-el fade-in-up" style="margin-top:40px" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/9.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
 
   <h2 class="title anim-el fade-in-up" style="margin-top:56px">Playlist</h2>
   <span class="sprig anim-el fade-in-up"></span>
@@ -376,31 +385,46 @@ footer p{font-family:var(--sans);font-size:.68rem;letter-spacing:.4em;color:var(
 <!-- ============ RSVP + FIRMAS ============ -->
 <section class="sec">
   <img class="flor tr sm" src="assets/flor-der.png" alt="" onerror="this.remove()">
+  <div class="photo anim-el fade-in-up" style="margin-top:0" onclick="openLightbox(this.querySelector('img').src)"><img src="assets/10.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+
+  <!-- PASE NOMINAL (se muestra con ?id=n) -->
+  <div class="pase anim-el fade-in-up" id="pase">
+    <p class="eyebrow sage" style="margin-bottom:6px">Pase personal</p>
+    <h2 class="pase-name" id="paseNombre"></h2>
+    <div class="pase-grid">
+      <div class="pase-cell"><b id="paseAdultos">0</b><span>Adultos</span></div>
+      <div class="pase-cell" id="paseNinosCell"><b id="paseNinos">0</b><span>Niños</span></div>
+    </div>
+    <p class="pase-total">Lugares reservados: <span id="paseTotal"></span></p>
+    <p class="script" style="font-size:1.2rem;margin-top:14px">Queremos compartir este día tan especial con las personas que amamos. Por ello, los lugares han sido reservados especialmente para cada invitado.<br><span style="font-size:1rem">(Los boletos son únicos e intransferibles, agradecemos su comprensión.)</span></p>
+  </div>
+
   <div class="card anim-el fade-in-up">
     <h2 class="title">R.S.V.P.</h2>
     <p class="eyebrow sage" style="margin-top:10px;margin-bottom:22px">Confirmación de asistencia</p>
-    <div id="paseSection" style="display:none">
-      <p class="eyebrow sage" style="margin-bottom:8px">Pase personal</p>
-      <h2 id="guestNameDisplay" style="font-weight:400;font-size:2.2rem;margin:5px 0">Invitado</h2>
-      <p style="font-size:1.35rem">Lugares reservados: <span id="guestPassesDisplay" style="color:var(--lav);font-size:1.5rem"></span></p>
-      <p class="script" style="font-size:1.2rem;margin-top:10px">Queremos compartir este día tan especial con las personas que amamos. Por ello, los lugares han sido reservados especialmente para cada invitado.<br><span style="font-size:1rem">(Los boletos son únicos e intransferibles, agradecemos su comprensión.)</span></p>
-    </div>
     <form id="rsvpForm" onsubmit="return false">
       <div id="genericRSVPInputs">
         <div class="fg"><label for="rsvpNombre">Nombre del titular</label><input type="text" id="rsvpNombre" placeholder="Escribe tu nombre completo"></div>
         <div class="fg"><label for="rsvpAsistencia">Respuesta</label>
           <select id="rsvpAsistencia"><option value="">Selecciona una opción</option><option value="Sí">¡Sí, asistiré con gusto!</option><option value="No">Lamento no poder acompañarlos</option></select></div>
-        <div class="fg"><label for="rsvpPersonas">Número de asistentes</label>
+        <div class="fg" id="rsvpPersonasBox"><label for="rsvpPersonas">Número de asistentes</label>
           <select id="rsvpPersonas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
       </div>
-      <div id="dynamicGuestList" style="width:100%;text-align:left"></div>
+      <div id="passInputs" style="display:none">
+        <div class="fg"><label for="passAsistencia">Respuesta</label>
+          <select id="passAsistencia"><option value="">Selecciona una opción</option><option value="Sí">¡Sí, asistiremos con gusto!</option><option value="No">Lamentamos no poder acompañarlos</option></select></div>
+        <div id="passCounts">
+          <div class="fg"><label for="passAdultos">Adultos que asisten</label><select id="passAdultos"></select></div>
+          <div class="fg" id="passNinosBox"><label for="passNinos">Niños que asisten</label><select id="passNinos"></select></div>
+        </div>
+      </div>
       <button type="button" id="rsvpBtn" onclick="sendRSVP()" class="btn-send" style="margin-top:24px"><i class="fa-regular fa-paper-plane"></i> Confirmar asistencia</button>
       <div class="ok-msg" id="rsvpOk">
         ¡Gracias! Tu respuesta quedó registrada. Si prefieres, también puedes avisarnos por WhatsApp:<br>
         <a class="btn block" id="waNovia" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Con la novia</a>
         <a class="btn block" id="waNovio" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Con el novio</a>
       </div>
-      <p class="deadline">CONFIRMAR ANTES DEL 3 DE ENERO</p>
+      <p class="deadline">CONFIRMAR ANTES DEL 10 DE ENERO</p>
     </form>
   </div>
 
@@ -426,6 +450,11 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCMigIZJXMMasLL5jow
 const WA_NOVIA = "522221922266";
 const WA_NOVIO = "524498979197";
 const FECHA_BODA = new Date("2027-03-20T16:00:00-06:00");
+
+// Sistema de pases nominales INVYTIA: [id = posición+1] -> [nombre, adultos, niños]
+// Uso: https://invytia.github.io/BODA-CARMEN-Y-GABRIEL/?id=n
+const INVITADOS = [["Eyra Alamina Hernandez",1,0],["Familia Porras Reyes Cadena",3,1],["Familia Porras Reyes Martinez",3,1],["Familia Porras Reyes Juarez",2,0],["Familia Sanchez Alamina",2,0],["Familia Sanchez Ortega",2,1],["Familia Geyer Sanchez",2,2],["Familia Sanchez Wu",2,0],["Familia Alamina Guzman",5,0],["Alia Alamina Guzman",2,0],["Familia Alamina Jimenez",2,1],["Familia Aguilar Diaz",4,0],["Beatriz de Marco Lorenzo",1,0],["Xiadani Reyes Naranjo",2,0],["Giselle Carranza Hernandez",2,0],["Daniela Ivonne Diaz Contreras",1,0],["Valeria Valero Medero",1,0],["Liliana Lopez Flores",1,0],["Eliot Misael Reyes Huerta",2,0],["Alba Sanady Bustos Basabe",1,0],["Aurelys Monasterios",2,0],["Mireya Melo",2,0],["Luis Ernesto Alamina Hernandez",2,0],["Luis Ernesto Alamina Gutierrez",2,0],["Luis Daniel Alamina Gutierrez",2,0],["Familia Juarez Ramirez",6,0],["Familia Ramirez Hernandez",5,0],["Olvia Ramirez Hernandez",3,0],["Familia Sanchez Torres",5,0],["Ernesto Tello Anguino y Sra.",2,0],["Familia Gutierrez Ortega",3,0],["Itzel Ortiz",2,0],["Roxana Torres Hernandez",2,0],["Guillermo Aguayo Munguia",2,0],["Beatriz Rico Guerrero",1,0],["Eduardo Gonazlez Burgos",2,0],["Familia González Burgos",3,0],["Familia Marquez Rico",4,0],["Familia Salas Rico",3,0],["Sandra Salas Rico",2,0],["Laura Rico",2,0],["Braian Chavarin",2,0],["Diego Flores",2,0],["Oswaldo Mendoza",2,0],["Paola Toral",2,0],["Elizabeth Hernandez",2,0],["Alan Hernandez",2,0],["Juan Carlos Ramirez",2,0],["Neftali Perez",2,0],["Juan Carlos Ramirez Cordero",2,0],["Edna Segura",2,0],["Mayra Luján",2,0],["Rosalba Carrillo",2,0],["Elizabeth Vélez",2,0]];
+let PASE=null;
 
 const ITINERARIO = [
   ["16:00","Ceremonia religiosa"],
@@ -474,21 +503,23 @@ document.addEventListener("DOMContentLoaded",()=>{
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.anim-el').forEach(el=>io.observe(el));
 
-  // Pase personalizado: ?invitado=Nombre&pases=2&nombres=Ana,Luis
-  const q=new URLSearchParams(location.search);
-  const invitado=q.get('invitado'),pases=q.get('pases')||q.get('p'),nombres=q.get('nombres');
-  if(pases){
-    document.getElementById('paseSection').style.display='block';
-    document.getElementById('guestNameDisplay').textContent=invitado||'Pase Especial';
-    document.getElementById('guestPassesDisplay').textContent=pases;
-  }
-  if(nombres){
-    let h='<label style="font-family:var(--sans);font-size:.72rem;color:var(--soft);margin-bottom:12px;display:block;letter-spacing:.24em">SELECCIONA QUIÉNES ASISTEN:</label>';
-    nombres.split(',').forEach((n,i)=>{
-      h+=`<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)"><span class="rsvp-name-ext" style="flex:1;min-width:120px;font-size:1.35rem">${n.trim().replace(/</g,'&lt;')}</span><div class="radio-ed"><label><input type="radio" name="asistencia_${i}" value="Sí"> Sí</label><label><input type="radio" name="asistencia_${i}" value="No"> No</label></div></div>`;
-    });
-    document.getElementById('dynamicGuestList').innerHTML=h;
+  // Pase nominal: ?id=n
+  const idq=parseInt(new URLSearchParams(location.search).get('id'),10);
+  if(idq>=1&&idq<=INVITADOS.length){
+    const [nombre,ad,ni]=INVITADOS[idq-1];
+    PASE={id:idq,nombre,ad,ni};
+    document.getElementById('paseNombre').textContent=nombre;
+    document.getElementById('paseAdultos').textContent=ad;
+    document.getElementById('paseNinos').textContent=ni;
+    document.getElementById('paseNinosCell').style.display=ni>0?'flex':'none';
+    document.getElementById('paseTotal').textContent=(ad+ni)+(ad+ni===1?' lugar':' lugares');
+    document.getElementById('pase').style.display='block';
+    const fill=(id,max,sel)=>{let h='';for(let i=0;i<=max;i++)h+=`<option value="${i}">${i}</option>`;const e=document.getElementById(id);e.innerHTML=h;e.value=sel};
+    fill('passAdultos',ad,ad);fill('passNinos',ni,ni);
+    document.getElementById('passNinosBox').style.display=ni>0?'block':'none';
     document.getElementById('genericRSVPInputs').style.display='none';
+    document.getElementById('passInputs').style.display='block';
+    document.getElementById('passAsistencia').addEventListener('change',e=>{document.getElementById('passCounts').style.display=e.target.value==='No'?'none':'block'});
   }
 
   // Cuenta atrás
@@ -513,28 +544,25 @@ async function postToSheet(payload){
 }
 
 async function sendRSVP(){
-  const list=document.getElementById('dynamicGuestList');
-  const titular=document.getElementById('guestNameDisplay').textContent;
-  const pasesTxt=document.getElementById('guestPassesDisplay').textContent;
-  let personas=[];
-  if(list.children.length){
-    const rows=list.querySelectorAll('.rsvp-name-ext');let ok=true;
-    rows.forEach((el,i)=>{
-      const o=document.querySelector(`input[name="asistencia_${i}"]:checked`);
-      if(!o)ok=false;else personas.push({nombre:el.textContent.trim(),respuesta:o.value});
-    });
-    if(!ok){alert("Por favor, selecciona si asiste o no cada persona de la lista.");return}
+  let nombre,resp,ad,ni;
+  if(PASE){
+    nombre=PASE.nombre;resp=document.getElementById('passAsistencia').value;
+    if(!resp){alert("Por favor, selecciona tu respuesta.");return}
+    ad=resp==='Sí'?+document.getElementById('passAdultos').value:0;
+    ni=resp==='Sí'?+document.getElementById('passNinos').value:0;
+    if(resp==='Sí'&&ad+ni===0){alert("Indica cuántas personas asistirán.");return}
   }else{
-    const n=document.getElementById('rsvpNombre').value.trim(),r=document.getElementById('rsvpAsistencia').value;
-    if(!n||!r){alert("Por favor, completa tu nombre y tu respuesta.");return}
-    personas.push({nombre:n,respuesta:r,cantidad:r==='Sí'?document.getElementById('rsvpPersonas').value:0});
+    nombre=document.getElementById('rsvpNombre').value.trim();resp=document.getElementById('rsvpAsistencia').value;
+    if(!nombre||!resp){alert("Por favor, completa tu nombre y tu respuesta.");return}
+    ad=resp==='Sí'?+document.getElementById('rsvpPersonas').value:0;ni=0;
   }
   const btn=document.getElementById('rsvpBtn');btn.disabled=true;
-  await postToSheet({tipo:'rsvp',invitado:list.children.length?titular:personas[0].nombre,pases:pasesTxt,personas});
-  const si=personas.filter(p=>p.respuesta==='Sí').map(p=>p.nombre),no=personas.filter(p=>p.respuesta!=='Sí').map(p=>p.nombre);
-  let msg="¡Hola! Confirmación de asistencia a la boda de Carmen y Gabriel:\n";
-  if(si.length)msg+="\n✅ Asistirán:\n- "+si.join("\n- ");
-  if(no.length)msg+="\n\n❌ No podrán asistir:\n- "+no.join("\n- ");
+  const pasesTxt=PASE?`${PASE.ad} adultos${PASE.ni?' + '+PASE.ni+' niños':''}`:'';
+  await postToSheet({tipo:'rsvp',id:PASE?PASE.id:'',invitado:nombre,pases:pasesTxt,adultos:ad,ninos:ni,
+    personas:[{nombre,respuesta:resp,cantidad:ad+ni}]});
+  let msg="¡Hola! Confirmación de asistencia a la boda de Carmen y Gabriel:\n\n"+(PASE?`Invitación #${PASE.id} · `:'')+nombre+"\n";
+  if(resp==='Sí'){msg+="✅ Asistiremos: "+ad+(ad===1?" adulto":" adultos")+(ni?" y "+ni+(ni===1?" niño":" niños"):"");}
+  else msg+="❌ No podremos asistir.";
   const enc=encodeURIComponent(msg);
   document.getElementById('waNovia').href=`https://wa.me/${WA_NOVIA}?text=${enc}`;
   document.getElementById('waNovio').href=`https://wa.me/${WA_NOVIO}?text=${enc}`;
